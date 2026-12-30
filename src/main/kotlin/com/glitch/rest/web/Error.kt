@@ -33,8 +33,8 @@ val errorPageFilter: Filter = { next: HttpHandler ->
                     defaultStatus = e.status
                 }.invoke(request)
         } catch (e: Exception) {
-            val error: String = e.toString().substringAfterLast('.')
-            println(e)
+            val error: String = e.javaClass.simpleName
+            println(e.cause.toString())
             HTMLPage()
                 .from(errorProcessor(500, "Internal Server Error", error))
                 .apply {

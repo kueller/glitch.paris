@@ -17,6 +17,8 @@ val webRouting: RoutingHttpHandler = routes(
 
         "/etc" bind GET to HTMLMainPage(TopLevelPage.ETC),
 
+        "/substance" bind GET to HTMLSubPage().from(substance),
+
         "/shows" bind showsRouting,
 
         "/login-admin" bind GET to HTMLSubPage().from(login),

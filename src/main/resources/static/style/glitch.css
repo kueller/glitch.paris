@@ -243,6 +243,10 @@ body {
     text-decoration: none;
 }
 
+.main-list {
+    li { margin: 10px; }
+}
+
 .text {
     text-align: left;
     line-height: 1.6;

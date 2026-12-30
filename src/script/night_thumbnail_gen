@@ -1,6 +1,7 @@
 #!/bin/bash
 
 IMAGE_SRC=$1
+STATIC_DIR=$2
 DIMENSION=250
 CANVAS=$(($DIMENSION * 2))
 
@@ -9,4 +10,4 @@ magick $IMAGE_SRC \
     -gravity center \
     -crop "$DIMENSION"x"$DIMENSION"+0+0 \
     -strip \
-    ../static/night/thumbnail/prev_$(basename $IMAGE_SRC)
+    "$STATIC_DIR"/night/thumbnail/prev_$(basename $IMAGE_SRC)

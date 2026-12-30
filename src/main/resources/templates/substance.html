@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="https;//thymeleaf.org">
+    <head>
+        <title>Substances</title>
+        <meta th:replace="fragments/meta :: meta (title='Substances', description='', url='/substance', image='/static/img/meta_km25.jpg')">
+        <link rel="stylesheet" type="text/css" th:href="@{ (${model.useMins} ? '~/static/style/glitch.min.css' : '~/static/style/glitch.css') }"/>
+    </head>
+
+    <body>
+        <div class="page">
+            <div th:replace="~{fragments/navigation :: navigation}"></div>
+
+            <div class="content-wrap">
+                <div class="main-title">
+                    <h1>Drugs I have tried</h1>
+                    <h2>In alphabetical order</h2>
+                </div>
+
+                <div class="content">
+                    <div class="text">
+                        <ul class="main-list">
+                            <li th:each="sub : ${model.substances}">
+                                <b th:text="${sub.name}"></b>
+                                <th:block th:if="${sub.brand}">
+                                    <br><small><i th:text="'Commonly sold as “' + ${sub.brand} + '”'"></i></small>
+                                </th:block>
+                                <th:block th:if="${sub.commonName}">
+                                    <br><small><i th:text="'i.e. “' + ${sub.commonName} + '”'"></i></small>
+                                </th:block>
+                                <th:block th:if="${sub.notes} != null">
+                                    <br><small><i th:text="${sub.notes}"></i></small>
+                                </th:block>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <footer th:replace="~{fragments/footer :: footer}"></footer>
+        </div>
+    </body>
+</html>

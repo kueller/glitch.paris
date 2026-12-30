@@ -1,7 +1,6 @@
 services:
   glitch:
     image: mysql:8.4
-    container_name: glitch-dev
     environment:
       MYSQL_ROOT_PASSWORD: wow
       MYSQL_DATABASE: glitch
